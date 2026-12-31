@@ -1,1 +1,20 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><title>A little gift</title><link rel="stylesheet" href="gift.css"><style>#unlock-screen{margin:auto;width:min(100%,420px);text-align:center;padding:30px 15px}#unlock-screen img{width:130px}#unlock-screen h1{font-size:clamp(42px,8vw,62px);line-height:1.05;margin:14px 0}#unlock-screen input{width:100%;padding:13px;border:1px solid #9caea3;border-radius:5px;background:#fff9;color:#28473d}#unlock-screen button{margin-top:14px;width:100%}#unlock-screen output{display:block;min-height:32px;font-size:16px;margin-top:10px}</style></head><body><section id="unlock-screen"><img src="flora.png" alt=""><h1>A little gift,<br><em>just for you.</em></h1><p>Enter your key to open it.</p><form id="unlock-form"><input id="key" type="password" aria-label="Gift key" autocomplete="off" required placeholder="Your key"><button class="cta" type="submit">Open &nbsp; ⟶</button><output aria-live="polite"></output></form></section><script type="module" src="unlock.js"></script></body></html>
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>The Memory Archive</title>
+<link rel="stylesheet" href="gift.css">
+<body>
+<header><strong><svg viewBox="0 0 32 28" width="31" fill="none" stroke="currentColor" stroke-width="1.25"><path d="M16 25Q10 21 1 22V5L4 6M16 25Q22 21 31 22V5L28 6M16 24Q12 19 5 19V3Q12 4 16 9Q20 4 27 3V19Q20 19 16 24V9"/></svg>The Memory Archive</strong>
+<button id="gallery">View covers</button></header>
+<main>
+<section><div class="date">01 &nbsp; / &nbsp; JANUARY &nbsp; / &nbsp; 2027</div>
+<h1>Happy birthday,<br><em>Acha.</em></h1>
+<img class="flowers" src="flora.png" alt="">
+<p>You once told me you loved books because they last. So I made you one.</p>
+<button class="cta" id="open">Open your gift &nbsp; ⟶</button>
+</section>
+<div class="scene" id="hero" role="button" tabindex="0" aria-label="Open the book"></div></main>
+<footer><span>For Chalika Azka Feirazy</span><i>With love, Nabil</i></footer>
+<dialog id="covers"><nav><b>Cover collection</b><button class="exit" aria-label="Close">×</button></nav>
+<div id="stage"></div><div id="tabs"><button>3D</button><button>Front</button><button>Spine</button><button>Back</button><button>Full cover</button></div><small id="hint">Drag to rotate</small></dialog>
+<dialog id="reader"><nav><button class="exit">‹ &nbsp; Home</button><div class="options"><select id="format" aria-label="Page layout"><option value="single">Single page</option><option value="pair">Two pages</option><option value="focus">Focus</option></select><select id="motion" aria-label="Reading direction"><option value="swipe">Swipe</option><option value="scroll">Scroll</option></select></div><button id="less" aria-label="Zoom out">−</button><button id="more" aria-label="Zoom in">+</button><button id="full" aria-label="Fullscreen">⛶</button></nav>
+<div id="curtain" hidden><div class="giftOpen"><img alt="" id="lid"></div><i>For Acha</i></div><button id="reveal" aria-label="Show reading controls">•••</button><div id="pages"></div><div class="controls"><button id="prev" aria-label="Previous">←</button><input id="pos" type="number" min="1" value="1"><span id="count"></span><button id="next" aria-label="Next">→</button></div></dialog>
+
+<script type="module" src="unlock.js"></script></body></html>
