@@ -1,7 +1,7 @@
 const $=s=>document.querySelector(s), id=s=>$('#'+s)
 const [hero,stage,reader,pages,covers,pos]=['hero','stage','reader','pages','covers','pos'].map(id)
 const spine=id("spine-template").innerHTML
-let front=window.archiveCovers[0],back=window.archiveCovers[1],pdf,n=1,scrolling=false,zoom=1,io,edition={},progress='memory-book-v2',busy=false
+let front="./front.png",back="./back.png",pdf,n=1,scrolling=false,zoom=1,io,edition={},progress='memory-book-v2',busy=false
 const img=(url,c)=>'<img src="'+url+'" alt="'+c+'" class="'+c+'">'
 const book=()=>'<div class="book">'+img(front,'front')+spine+img(back,'back')+'<div class="edge"></div><div class="top"></div></div>'
 hero.innerHTML=book()
@@ -19,7 +19,7 @@ id('gallery').onclick=()=>{preview(0);covers.showModal()}
 async function engine(){const lib=await import('./pdf.min.mjs');lib.GlobalWorkerOptions.workerSrc=new URL('./pdf.worker.min.mjs',import.meta.url).href;return lib}
 async function load(){
  const lib=await engine()
- const parts=await Promise.all(Array.from({length:6},(_,i)=>window.archiveRead('read-0'+i)))
+ const parts=await Promise.all(Array.from({length:6},(_,i)=>fetch('./read-0'+i).then(r=>{if(!r.ok)throw new Error('Missing book asset');return r.arrayBuffer()})))
  const data={data:new Uint8Array(await new Blob(parts).arrayBuffer())}
  pdf=await lib.getDocument({...data,isEvalSupported:false}).promise
  pos.max=pdf.numPages;id('count').textContent='/ '+pdf.numPages
